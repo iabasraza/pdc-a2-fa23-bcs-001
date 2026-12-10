@@ -1,0 +1,6 @@
+**
+!app/
+!app/server.py
+!artifacts/
+!artifacts/model.pt
+!artifacts/metrics.json
