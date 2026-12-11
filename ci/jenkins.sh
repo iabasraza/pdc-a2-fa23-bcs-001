@@ -146,7 +146,7 @@ docker push "$image:$version"
 docker push "$image:latest"
 cp artifacts/model.pt "$work/checkpoint/"
 dataset_metadata "$work/checkpoint" "$KAGGLE_CHECKPOINT_DATASET"
-if [[ -n "$batch" ]]; then
+if [[ -n "$batch" ]] || kaggle datasets status "$KAGGLE_CHECKPOINT_DATASET" >/dev/null 2>&1; then
     kaggle datasets version -p "$work/checkpoint" -m "$version"
 else
     kaggle datasets create -p "$work/checkpoint"

@@ -19,7 +19,7 @@ flowchart TD
 ## First full run
 
 1. Use an EC2 VM with at least 4 GB of RAM for Jenkins and the app together. Install Docker, Python 3 and a current Kaggle CLI. Grant the Jenkins user access to Docker. Keep the GitHub repository under the assignment name `pdc-a2-fa23-bcs-001` and create the public Docker Hub repository `fa23-bcs-001-food101`.
-2. Configure `KAGGLE_KERNEL` as a new private script slug, such as `abbasraza1180/pdc-food101-training`, to preserve the existing smoke-test notebook. Set `KAGGLE_BATCH_DATASET` and `KAGGLE_CHECKPOINT_DATASET` to two private dataset IDs in the same account. Create the batch dataset once using a folder with a `dataset-metadata.json` and a placeholder text file. The baseline build creates the checkpoint dataset with the first accepted model.
+2. Configure `KAGGLE_KERNEL` as a new private script slug, such as `abbasraza1180/pdc-food101-training`, to preserve the existing smoke-test notebook. Set `KAGGLE_BATCH_DATASET` and `KAGGLE_CHECKPOINT_DATASET` to two private dataset IDs in the same account. Create the batch dataset once using a folder with a `dataset-metadata.json` and a placeholder text file. The baseline build creates the checkpoint dataset if absent, or versions an existing dataset after the accuracy gate accepts the model.
 3. Configure the environment variables below and run `bash ci/jenkins.sh --baseline` from a checkout on EC2. With no Jenkins build number this publishes `build-0` and `latest`. This requires Kaggle phone verification, GPU quota, and internet for the ImageNet weights. Save the Kaggle logs, including epoch times and test accuracy, for the report.
 
 If the [Kaggle baseline notebook](https://www.kaggle.com/code/abbasraza1180/pdc-food101-baseline) has already completed, download its `model.pt` and `metrics.json` to the same directory on EC2 and use `bash ci/jenkins.sh --baseline-output /path/to/kaggle-output`. This reuses the saved `build-0` model and creates the initial checkpoint dataset. Preserve `speedup.json` and the run log for the report.
@@ -36,6 +36,12 @@ If the [Kaggle baseline notebook](https://www.kaggle.com/code/abbasraza1180/pdc-
 | `APP_PORT` | Host port, defaults to 8000 |
 
 On Kaggle, the script finds the official Food-101 folder containing `meta/` and `images/` and uses Appendix A to emit the split manifests. `ci/stage_kaggle.py` bundles the split and student config into the uploaded script and sets the run-specific datasets. Kaggle provides the GPU T4 ×2 accelerator via `--accelerator NvidiaTeslaT4`.
+
+## VM bootstrap
+
+On a fresh Ubuntu 24.04 VM, run `sudo bash deploy/bootstrap-ubuntu.sh` or use the script as EC2 user data. It installs Docker, Java 21, Jenkins LTS, and Kaggle CLI in `/opt/pdc-tools`, with `kaggle` available in `/usr/local/bin`. It adds Jenkins and the Ubuntu user to the Docker group. Log in again before using Docker as the Ubuntu user. The script contains no credentials; configure the Jenkins credentials separately.
+
+The lab uses private datasets `abbasraza1180/pdc-food101-batch` and `abbasraza1180/pdc-food101-checkpoint`. Keep downloaded models, timing evidence, and local deployment state under the ignored `artifacts/` directory.
 
 ## Jenkins and grading
 
