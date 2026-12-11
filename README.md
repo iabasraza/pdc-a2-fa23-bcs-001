@@ -47,6 +47,10 @@ The lab uses private datasets `abbasraza1180/pdc-food101-batch` and `abbasraza11
 
 ## Jenkins and grading
 
+The deployed lab uses the existing `PDCJenkins` EC2 instance in `ap-southeast-2` (Sydney). The app is at `http://13.236.136.142:8000`, and the new Freestyle job is at `http://13.236.136.142:8080/job/Food101/`. The original `PDCJenkins` job is preserved. Docker Hub repository: `sarz001/fa23-bcs-001-food101`, with baseline tags `build-0` and `latest`. The baseline reports accuracy `0.8298019801980198` and training time `128.72` minutes; the time exceeds the rubric's 90-minute upper bound.
+
+The Jenkins Kaggle secret created during setup has a four-week lifetime. Renew credential ID `kaggle-api-token` before it expires or use an account API token with a suitable lifetime for grading. Jenkins stores both service tokens encrypted; they are not committed to this repository.
+
 Use a Freestyle job with Git SCM pointing at `main`, the **GitHub hook trigger for GITScm polling**, credential bindings for both tokens, and an Execute shell step running `bash ci/jenkins.sh`. Keep concurrent builds disabled. Point the GitHub webhook at `http://<jenkins-ip>:8080/github-webhook/`. To meet the rubric, Jenkins needs anonymous read and the instructor needs collaborator access to push the grading batch.
 
 For a rehearsal, use IDs from the baseline `train.txt` output in a CSV under `data/` with the header `image_id,label`. Commit and push that file by itself. Verify the webhook build and its console output. On improvement the app and both Docker tags should reflect the new build; on rejection their values should remain unchanged.
