@@ -157,6 +157,7 @@ def main(config, settings, split_dataset):
     if not previous:
         benchmark["two_gpu_epoch_seconds"] = seconds[0]
         benchmark["speedup"] = benchmark["one_gpu_epoch_seconds"] / seconds[0]
+        (output / "speedup.json").write_text(json.dumps(benchmark, indent=2) + "\n")
     metrics = {
         "accuracy": accuracy,
         "model_version": settings["version"],

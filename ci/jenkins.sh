@@ -83,11 +83,18 @@ if [[ -n "$batch" ]]; then
 fi
 if [[ -n "$baseline_output" ]]; then
     cp "$baseline_output/"{model.pt,metrics.json} "$work/output/"
+    if [[ -s "$baseline_output/speedup.json" ]]; then
+        cp "$baseline_output/speedup.json" "$work/output/"
+    fi
 else
     python3 ci/stage_kaggle.py "$work/kaggle" "${stage_args[@]}"
     kaggle kernels push -p "$work/kaggle" --accelerator NvidiaTeslaT4 --timeout "$limit"
     wait_for "$limit" kaggle kernels status "$KAGGLE_KERNEL"
     kaggle kernels output "$KAGGLE_KERNEL" -p "$work/output" --force
+fi
+if [[ -s "$work/output/speedup.json" ]]; then
+    mkdir -p artifacts
+    cp "$work/output/speedup.json" artifacts/
 fi
 
 if ! curl --fail --silent --show-error --max-time 15 "$APP_URL/accuracy" > "$work/current.json"; then
