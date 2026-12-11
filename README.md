@@ -43,6 +43,8 @@ On a fresh Ubuntu 24.04 VM, run `sudo bash deploy/bootstrap-ubuntu.sh` or use th
 
 The lab uses private datasets `abbasraza1180/pdc-food101-batch` and `abbasraza1180/pdc-food101-checkpoint`. Keep downloaded models, timing evidence, and local deployment state under the ignored `artifacts/` directory.
 
+`deploy/jenkins-job.xml` defines the Freestyle job for this repository. Install the Git, GitHub, Credentials Binding, and Plain Credentials plugins, then create secret text credentials with IDs `kaggle-api-token` and `dockerhub-token` before importing the job. Its Docker Hub namespace is `sarz001`; if the GitHub repository is private, add a read credential to the SCM configuration before the first build.
+
 ## Jenkins and grading
 
 Use a Freestyle job with Git SCM pointing at `main`, the **GitHub hook trigger for GITScm polling**, credential bindings for both tokens, and an Execute shell step running `bash ci/jenkins.sh`. Keep concurrent builds disabled. Point the GitHub webhook at `http://<jenkins-ip>:8080/github-webhook/`. To meet the rubric, Jenkins needs anonymous read and the instructor needs collaborator access to push the grading batch.
