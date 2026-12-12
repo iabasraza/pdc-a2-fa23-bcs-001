@@ -63,3 +63,7 @@ curl -F image=@food.jpg http://EC2_IP:8000/predict
 ```
 
 Use the live results for the report with the sections **Architecture**, **Jenkins**, **Dockerfile**, **Console log**, and **Speedup**. Capture at least eight real screenshots across the Kaggle run, Jenkins config and console, Docker Hub and EC2 endpoints. Submit the PDF as `FA23-BCS-001.pdf` and use the submission form in the handout.
+
+## Submission report
+
+[FA23-BCS-001.pdf](output/pdf/FA23-BCS-001.pdf) is the final six-page report with the five required sections and nine genuine screenshot figures. It uses the original baseline and the completed rejection-path rehearsal.
