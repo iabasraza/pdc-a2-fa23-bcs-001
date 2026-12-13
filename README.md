@@ -64,6 +64,14 @@ curl -F image=@food.jpg http://EC2_IP:8000/predict
 
 Use the live results for the report with the sections **Architecture**, **Jenkins**, **Dockerfile**, **Console log**, and **Speedup**. Capture at least eight real screenshots across the Kaggle run, Jenkins config and console, Docker Hub and EC2 endpoints. Submit the PDF as `FA23-BCS-001.pdf` and use the submission form in the handout.
 
+## Image upload interface
+
+Open [the deployed Flask app](http://13.236.136.142:8000/) to upload an image and view its prediction, confidence, server prediction time, live model accuracy, and model version. The assignment APIs remain unchanged: `GET /accuracy` returns the required metrics JSON, and `POST /predict` accepts the multipart field `image` and returns `label` and `confidence`. Images are processed in memory and are not saved or used for retraining.
+
+The interface image is tagged `ui-build-0` and `latest`; it packages the exact original baseline checkpoint and metrics, so the model still reports `build-0`. The original `build-0` image remains available. Future accepted Jenkins builds include the interface through the repository Dockerfile.
+
+The displayed 2.03× speedup is the original training benchmark: 1,048.78 seconds per epoch on one GPU versus 517.02 seconds on two GPUs. `app/training_benchmark.json` preserves those measurements; `/model-info` supplies them alongside the served model metrics. This is not a GPU inference benchmark: the existing EC2 app runs inference on CPU. The `X-Prediction-Time-Ms` response header measures decoding, preprocessing, and inference, excluding network transfer. Retraining and its accuracy gate still follow the assignment: a candidate with equal or lower held-out accuracy is rejected and the deployed model remains unchanged.
+
 ## Submission report
 
 [FA23-BCS-001.pdf](output/pdf/FA23-BCS-001.pdf) is the final six-page report with the five required sections and nine genuine screenshot figures. It uses the original baseline and the completed rejection-path rehearsal.

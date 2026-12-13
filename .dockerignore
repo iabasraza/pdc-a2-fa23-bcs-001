@@ -1,6 +1,8 @@
 **
 !app/
 !app/server.py
+!app/index.html
+!app/training_benchmark.json
 !artifacts/
 !artifacts/model.pt
 !artifacts/metrics.json
